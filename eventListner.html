@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+<style>
+    body{
+        font-family: sans-serif;
+        padding: 20px;
+    }
+    form{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 300px;
+    }
+    #feedback{
+        font-size: 0.9rem;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+    <form id="signup-form">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required/>
+
+        <p id="feedback"></p>
+
+        <button type = "submit">Register</button>
+    </form> 
+
+    <script>
+        // 1.The Subject
+        const registrationForm = document.querySelector("#signup-form");
+        const usernameInput = document.querySelector("#username");
+        const feedback = document.querySelector("#feedback");
+
+        // 2.input pattern: live feedback
+        usernameInput.addEventListener("input", (event)=>{
+            const value = usernameInput.value;
+            if(value.length <3){
+                feedback.textContent = "Too Short!";
+            }else {
+                feedback.textContent = "Looks Good!";
+            }
+        // 3. submit pattern: Batch Processing
+        registrationForm.addEventListener("Submit" (event) =>{
+            event.preventDetault();
+
+            const formData = new FormData(event.target);
+            const userObject = {
+                username: formData.get("username");
+                timestamp: new Data().toISOString();
+            };
+
+            console.log("Form Submitted. Object Created:", userObject);
+            alert("Check the console for the userObject!");
+          
+        });    
+        });
+    </script>   
+</body>
+</html>
